@@ -24,6 +24,30 @@
           "value": "该递推以线性数量的算术运算求出前 n 项计数。证明把子多重集计数与部件取 2、3、4 的有序拆分联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The index 1 gives the admissible singleton, which equals the ground. Index 4 is the first recurrence instance and all subtractions are exact there and above.",
+        "correspondence": {
+          "conclusion": "The initial counts are 1, 2 and 4. Every index n ≥ 4 satisfies a_n = a_(n−1) + 2 a_(n−2) + a_(n−3).",
+          "correspondence": "The frozen manuscript and Lean follow the source multiplicities, membership condition, minimum, size, count and recurrence. The fourth term confirms the first meaningful recurrence index.",
+          "definitions": "The ground multiset contains two copies of each positive integer below n and one copy of n. The count is the cardinality of the admissible family of distinct submultisets.",
+          "hypotheses": "The parameters are (s,p,q) = (2,1,2). Admissibility requires n in F and |F| ≤ 2 min F.",
+          "reviewer": "site-review-aP6Vya4TW5uXNNTQRYtDePgEklT-6rpcGyH6isvU5sI",
+          "scope": "This covers all positive indices of the first recurrence in the §5 list. Items 2–5 use different parameter triples. Problem 2 asks for a general recurrence over all fixed positive triples and Problem 1 allows arbitrary arrays.",
+          "source_statement": "Linear Recurrences from Counting Schreier-Type Multisets, Integers 26 (2026), #A53, DOI 10.5281/zenodo.19949535, §5, printed p. 19, family definition and item 1. The preprint arXiv:2509.05158v1 §5 item 1 gives the same assertion."
+        },
+        "dependencies": "The frozen target imports Mathlib.Data.Multiset.Interval. The later Lean proof invokes D5.S1.Recurrence.ChuSchreierMultisetRecurrenceQTwo.result at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+        "domains": "All indices and multiset entries are natural numbers. Every sequence index used in the proposition is positive.",
+        "evidence": {
+          "audit_sha256": "d6c77eb2d1b8a0c7475380f735ff4d90384812a27443d8a398bb1c8845301713",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5e3fd1d2f6193854a8cc861410bec4e56189494d27b03ab3de0a09518b688432"
+        },
+        "nonvacuity": "For every positive n the admissible family includes the singleton n. The predicate and counting function are defined on each multiset of the ground.",
+        "preparer": "site-publication-34c2d51997fba68874dbe4d8137afb878a5cf21c",
+        "reviewer": "site-review-aP6Vya4TW5uXNNTQRYtDePgEklT-6rpcGyH6isvU5sI",
+        "source_sha256": "572874da9018cd8331bbb9cea7e1c1690b89d5d822d6676289af72e71a76d307",
+        "target_digest": "0765dcb2397d7ce9313dce4ef8dcf9cc09a1eecae8df96a75578956b329b2afd"
+      },
       "source": {
         "authors": [
           "Hùng Việt Chu",
@@ -39,7 +63,7 @@
         "revision": "34c2d51997fba68874dbe4d8137afb878a5cf21c",
         "sha256": "572874da9018cd8331bbb9cea7e1c1690b89d5d822d6676289af72e71a76d307"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0765dcb2397d7ce9313dce4ef8dcf9cc09a1eecae8df96a75578956b329b2afd"
     }
   }
