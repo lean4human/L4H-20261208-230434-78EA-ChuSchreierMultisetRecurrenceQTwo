@@ -9,5 +9,38 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-230434-78EA-ChuSchreierMultisetRecurrenceQTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a_n=|A^{(2)}_{1,2,n}|$ for $n\\ge 1$. Prove that $a_1=1$, $a_2=2$, $a_3=4$, and that for every integer $n\\ge 4$, $a_n=a_{n-1}+2a_{n-2}+a_{n-3}$.",
+          "title": "Schreier-type multiset recurrence for (s,p,q) = (2,1,2)",
+          "value": "The recurrence computes the first n counts in a linear number of arithmetic operations. Its proof connects the multiset count to ordered compositions with parts 2, 3 and 4."
+        },
+        "zh": {
+          "statement": "对 $n\\ge 1$，令 $a_n=|A^{(2)}_{1,2,n}|$。证明 $a_1=1$、$a_2=2$、$a_3=4$，并证明对每个整数 $n\\ge 4$，有 $a_n=a_{n-1}+2a_{n-2}+a_{n-3}$。",
+          "title": "参数 (s,p,q) = (2,1,2) 的 Schreier 型多重集计数递推",
+          "value": "该递推以线性数量的算术运算求出前 n 项计数。证明把子多重集计数与部件取 2、3、4 的有序拆分联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hùng Việt Chu",
+          "Yubo Geng",
+          "Julian King",
+          "Steven J. Miller",
+          "Garrett Tresch",
+          "Zachary Louis Vasseur"
+        ],
+        "locator": "Integers 26 (2026), #A53, §5, printed p. 19, item 1 at (s,p,q) = (2,1,2). Preprint arXiv:2509.05158v1, §5, item 1.",
+        "path": "README.md",
+        "prior_credit": "Chu, Geng, King, Miller, Tresch and Vasseur list the first thirteen counts and conjecture the recurrence in both versions. TrureTuring later proves the recurrence for every n ≥ 4 via a bijection with ordered compositions and verifies the initial counts in Lean.",
+        "revision": "34c2d51997fba68874dbe4d8137afb878a5cf21c",
+        "sha256": "572874da9018cd8331bbb9cea7e1c1690b89d5d822d6676289af72e71a76d307"
+      },
+      "state": "preparing",
+      "target_digest": "0765dcb2397d7ce9313dce4ef8dcf9cc09a1eecae8df96a75578956b329b2afd"
+    }
+  }
 }
