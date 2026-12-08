@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the interval is empty and the ground is the singleton {1}.",
+      "clause": "ground-multiset",
+      "conclusion": "The resulting ground contains exactly one copy of n.",
+      "definitions": "The interval has each integer from 1 through n−1 once. Binding two copies of each integer and adding the singleton n reproduces the multiplicities in the source.",
+      "dependencies": "Finset.Icc, Multiset.replicate and multiset addition encode the bounded multiplicities.",
+      "hypotheses": "The parameter s is fixed at 2.",
+      "nonvacuity": "The ground contains n at every index.",
+      "quantifiers": "The ground multiset is evaluated at every positive integer index used by the proposition.",
+      "scope_and_credit": "The ground is the s = 2 case of the definition on journal p. 19 and arXiv v1 §5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality in the bound is allowed, as in the source. For n = 2 the submultiset {1,2} is such a case.",
+      "clause": "admissible-submultisets",
+      "conclusion": "The predicate accepts exactly those submultisets with n ∈ F and |F| ≤ 2 min F.",
+      "definitions": "Multiset.card counts with multiplicity. The least member of the support is the multiset minimum.",
+      "dependencies": "Multiset.mem_toFinset transfers the nonempty witness to Finset.min'.",
+      "hypotheses": "The witness n ∈ F ensures a nonempty support. The parameters are p = 1 and q = 2.",
+      "nonvacuity": "The singleton {n} is admissible at every positive index.",
+      "quantifiers": "The predicate ranges over each submultiset of the ground at the corresponding index.",
+      "scope_and_credit": "This is the inequality in the original definition specialized to the first displayed item.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the admissible singleton is the whole ground, as indicated by the source count 1.",
+      "clause": "distinct-counts",
+      "conclusion": "Finset.card counts each retained multiset once.",
+      "definitions": "Multiset.powerset gives all submultisets and toFinset removes repeated enumerations.",
+      "dependencies": "Finset.filter and Finset.card are applied after the multiset powerset is converted to a finite set.",
+      "hypotheses": "Submultisets can equal the ground and the filter retains precisely those meeting the two conditions.",
+      "nonvacuity": "The count is finite for every index and is positive at each positive index.",
+      "quantifiers": "The count is computed separately at each index.",
+      "scope_and_credit": "The source counts the family A at the fixed parameters. Its colored family in the earlier sections uses a different notion of selection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "They supply all three predecessor terms at n = 4.",
+      "clause": "initial-values",
+      "conclusion": "The initial values are exactly 1, 2 and 4.",
+      "definitions": "All three counts use the same ground and filter.",
+      "dependencies": "The proof uses Lean kernel reduction for the three conjuncts.",
+      "hypotheses": "The first three indices are within the sequence as printed.",
+      "nonvacuity": "At n = 3 the qualifying multisets are {3}, {1,3}, {2,3} and {2,2,3}.",
+      "quantifiers": "These are the counts at the first three positive indices.",
+      "scope_and_credit": "These are the first three data values in journal §5 item 1 and arXiv v1 §5 item 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 4 the first recurrence instance reads 9 = 4 + 2 × 2 + 1.",
+      "clause": "recurrence",
+      "conclusion": "The lag coefficients are 1, 2, 1, respectively.",
+      "definitions": "Each term is the count of the same family at its specified index.",
+      "dependencies": "The fixed TrureTuring result proves the recurrence for definitionally equal counts.",
+      "hypotheses": "The sequence starts at n = 1. The bound n ≥ 4 ensures all three predecessors are in that domain.",
+      "nonvacuity": "The quantifier covers infinitely many indices and has the first instance at the least meaningful index.",
+      "quantifiers": "The recurrence is universal over all natural indices n ≥ 4, equivalently all integers n ≥ 4.",
+      "scope_and_credit": "The six paper authors conjectured this recurrence. TrureTuring independently supplied the later formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5e3fd1d2f6193854a8cc861410bec4e56189494d27b03ab3de0a09518b688432",
+  "repository": "lean4human/L4H-20261208-230434-78EA-ChuSchreierMultisetRecurrenceQTwo",
+  "reviewer_operation": "site-review-aP6Vya4TW5uXNNTQRYtDePgEklT-6rpcGyH6isvU5sI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Journal §5 p. 19 and arXiv v1 §5 fix the same family, list the same initial terms and conjecture the same three-lag recurrence. The first three terms and recurrence from n = 4 determine the displayed sequence. Both language versions and the Lean target preserve these conditions, including multiplicity, deduplication and the endpoint n. The authors give a finite sum for individual counts in §5 and a fixed-multiplicity recurrence for q = 1 in the main results. The separate later TrureTuring theorem at the cited revision resolves every recurrence instance in item 1.",
+  "source_digest": "572874da9018cd8331bbb9cea7e1c1690b89d5d822d6676289af72e71a76d307",
+  "target_id": "proposition"
+}
