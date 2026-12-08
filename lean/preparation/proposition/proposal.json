@@ -1,0 +1,104 @@
+{
+  "clauses": [
+    {
+      "excerpt": "two copies of each integer $1,\\ldots,n-1$ and one copy of $n$",
+      "id": "ground-multiset",
+      "lean_fragment": "((Finset.Icc 1 (n - 1)).val.bind fun i => Multiset.replicate 2 i) + {n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contain $n$ and satisfy $2\\min F\\ge |F|$",
+      "id": "admissible-submultisets",
+      "lean_fragment": "∃ h : n ∈ F, Multiset.card F ≤ 2 * F.toFinset.min' ⟨n, Multiset.mem_toFinset.2 h⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each distinct admissible submultiset contributes one",
+      "id": "distinct-counts",
+      "lean_fragment": "(ChuSchreierMultisetQTwo.ground n).powerset.toFinset.filter fun F =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a_1=1$, $a_2=2$, $a_3=4$",
+      "id": "initial-values",
+      "lean_fragment": "ChuSchreierMultisetQTwo.count 1 = 1 ∧\n  ChuSchreierMultisetQTwo.count 2 = 2 ∧\n  ChuSchreierMultisetQTwo.count 3 = 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $n\\ge 4$, $a_n=a_{n-1}+2a_{n-2}+a_{n-3}$",
+      "id": "recurrence",
+      "lean_fragment": "∀ n : ℕ, 4 ≤ n →\n    ChuSchreierMultisetQTwo.count n =\n      ChuSchreierMultisetQTwo.count (n - 1) +\n        2 * ChuSchreierMultisetQTwo.count (n - 2) +\n        ChuSchreierMultisetQTwo.count (n - 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-34c2d51997fba68874dbe4d8137afb878a5cf21c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the initial values and every instance of the three-lag recurrence for the fixed parameters (2,1,2).",
+      "credit": "Hùng Việt Chu, Yubo Geng, Julian King, Steven J. Miller, Garrett Tresch and Zachary Louis Vasseur posed this conjecture in arXiv:2509.05158v1 on 5 September 2025 and retained it in Integers 26 (2026), #A53. TrureTuring later proved the recurrence by an ordered composition bijection.",
+      "motivation": "The recurrence generates Schreier multiset counts from three initial values and connects them to ordered compositions with parts 2, 3 and 4.",
+      "statement": "Let $a_n=|A^{(2)}_{1,2,n}|$ for $n\\ge 1$. Prove that $a_1=1$, $a_2=2$, $a_3=4$, and that for every integer $n\\ge 4$, $a_n=a_{n-1}+2a_{n-2}+a_{n-3}$.",
+      "title": "Schreier-type multiset recurrence for (s,p,q) = (2,1,2)"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定参数 (2,1,2)，陈述三个初值和三阶递推的全部实例。",
+      "credit": "Hùng Việt Chu、Yubo Geng、Julian King、Steven J. Miller、Garrett Tresch 和 Zachary Louis Vasseur 于 2025 年 9 月 5 日的 arXiv:2509.05158v1 提出该猜想，并保留在 2026 年 Integers 26 第 A53 篇中。TrureTuring 后来通过有序拆分双射证明递推。",
+      "motivation": "该递推从三个初值生成 Schreier 型多重集的计数，并将其与各部件取 2、3、4 的有序拆分联系起来。",
+      "statement": "对 $n\\ge 1$，令 $a_n=|A^{(2)}_{1,2,n}|$。证明 $a_1=1$、$a_2=2$、$a_3=4$，并证明对每个整数 $n\\ge 4$，有 $a_n=a_{n-1}+2a_{n-2}+a_{n-3}$。",
+      "title": "参数 (s,p,q) = (2,1,2) 的 Schreier 型多重集计数递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-230434-78EA-ChuSchreierMultisetRecurrenceQTwo",
+  "review_scope": {
+    "boundary_cases": "The index 1 gives the admissible singleton, which equals the ground. Index 4 is the first recurrence instance and all subtractions are exact there and above.",
+    "correspondence": {
+      "conclusion": "The initial counts are 1, 2 and 4. Every index n ≥ 4 satisfies a_n = a_(n−1) + 2 a_(n−2) + a_(n−3).",
+      "correspondence": "The frozen manuscript and Lean follow the source multiplicities, membership condition, minimum, size, count and recurrence. The fourth term confirms the first meaningful recurrence index.",
+      "definitions": "The ground multiset contains two copies of each positive integer below n and one copy of n. The count is the cardinality of the admissible family of distinct submultisets.",
+      "hypotheses": "The parameters are (s,p,q) = (2,1,2). Admissibility requires n in F and |F| ≤ 2 min F.",
+      "reviewer": "site-review-aP6Vya4TW5uXNNTQRYtDePgEklT-6rpcGyH6isvU5sI",
+      "scope": "This covers all positive indices of the first recurrence in the §5 list. Items 2–5 use different parameter triples. Problem 2 asks for a general recurrence over all fixed positive triples and Problem 1 allows arbitrary arrays.",
+      "source_statement": "Linear Recurrences from Counting Schreier-Type Multisets, Integers 26 (2026), #A53, DOI 10.5281/zenodo.19949535, §5, printed p. 19, family definition and item 1. The preprint arXiv:2509.05158v1 §5 item 1 gives the same assertion."
+    },
+    "dependencies": "The frozen target imports Mathlib.Data.Multiset.Interval. The later Lean proof invokes D5.S1.Recurrence.ChuSchreierMultisetRecurrenceQTwo.result at 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+    "domains": "All indices and multiset entries are natural numbers. Every sequence index used in the proposition is positive.",
+    "nonvacuity": "For every positive n the admissible family includes the singleton n. The predicate and counting function are defined on each multiset of the ground.",
+    "preparer": "site-publication-34c2d51997fba68874dbe4d8137afb878a5cf21c",
+    "reviewer": "site-review-aP6Vya4TW5uXNNTQRYtDePgEklT-6rpcGyH6isvU5sI",
+    "source_sha256": "572874da9018cd8331bbb9cea7e1c1690b89d5d822d6676289af72e71a76d307",
+    "target_digest": "0765dcb2397d7ce9313dce4ef8dcf9cc09a1eecae8df96a75578956b329b2afd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hùng Việt Chu",
+      "Yubo Geng",
+      "Julian King",
+      "Steven J. Miller",
+      "Garrett Tresch",
+      "Zachary Louis Vasseur"
+    ],
+    "locator": "Integers 26 (2026), #A53, §5, printed p. 19, item 1 at (s,p,q) = (2,1,2). Preprint arXiv:2509.05158v1, §5, item 1.",
+    "path": "README.md",
+    "prior_credit": "Chu, Geng, King, Miller, Tresch and Vasseur list the first thirteen counts and conjecture the recurrence in both versions. TrureTuring later proves the recurrence for every n ≥ 4 via a bijection with ordered compositions and verifies the initial counts in Lean.",
+    "revision": "34c2d51997fba68874dbe4d8137afb878a5cf21c",
+    "sha256": "572874da9018cd8331bbb9cea7e1c1690b89d5d822d6676289af72e71a76d307"
+  },
+  "source_digest": "572874da9018cd8331bbb9cea7e1c1690b89d5d822d6676289af72e71a76d307",
+  "sources": {
+    "README.md": {
+      "sha256": "572874da9018cd8331bbb9cea7e1c1690b89d5d822d6676289af72e71a76d307"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Multiset.Interval\n\n/-- Two copies of each positive integer below `n`, followed by one copy of `n`. -/\ndef ChuSchreierMultisetQTwo.ground (n : ℕ) : Multiset ℕ :=\n  ((Finset.Icc 1 (n - 1)).val.bind fun i => Multiset.replicate 2 i) + {n}\n\n/-- Count each admissible submultiset once, with multiplicity in its cardinality. -/\ndef ChuSchreierMultisetQTwo.count (n : ℕ) : ℕ :=\n  ((ChuSchreierMultisetQTwo.ground n).powerset.toFinset.filter fun F =>\n    ∃ h : n ∈ F, Multiset.card F ≤ 2 * F.toFinset.min' ⟨n, Multiset.mem_toFinset.2 h⟩).card\n\ndef wishpool_target_prop : Prop :=\n  ChuSchreierMultisetQTwo.count 1 = 1 ∧\n  ChuSchreierMultisetQTwo.count 2 = 2 ∧\n  ChuSchreierMultisetQTwo.count 3 = 4 ∧\n  ∀ n : ℕ, 4 ≤ n →\n    ChuSchreierMultisetQTwo.count n =\n      ChuSchreierMultisetQTwo.count (n - 1) +\n        2 * ChuSchreierMultisetQTwo.count (n - 2) +\n        ChuSchreierMultisetQTwo.count (n - 3)\n",
+    "state": "preparing",
+    "target_digest": "0765dcb2397d7ce9313dce4ef8dcf9cc09a1eecae8df96a75578956b329b2afd"
+  },
+  "target_id": "proposition"
+}
